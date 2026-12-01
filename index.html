@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Voice Project</title>
+  <meta name="description" content="The Voice Project defends freedom of expression and works to help imprisoned artists around the world.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      --red: #e31b23;
+      --red-dark: #b31219;
+      --ink: #141414;
+      --paper: #f6f3ee;
+      --card: #fffdf9;
+      --muted: #5c5853;
+      --line: #e4dfd6;
+      --max: 72rem;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    a { color: var(--red-dark); }
+    a:hover { color: var(--red); }
+    img, svg { max-width: 100%; display: block; }
+    .wrap {
+      width: min(var(--max), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 243, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-mark {
+      width: 3.6rem;
+      height: 3.25rem;
+      flex: none;
+      object-fit: contain;
+    }
+    .logo-word {
+      font-family: var(--sans);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+    .logo-word span { display: block; color: var(--red); }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    nav a:hover { color: var(--red); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--red);
+      color: #fff !important;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      border: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: var(--red-dark); }
+    .btn-light {
+      background: #fff;
+      color: var(--ink) !important;
+    }
+    .btn-light:hover { background: var(--paper); }
+    .hero {
+      padding: 4.75rem 0 4.25rem;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.1rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      max-width: 16ch;
+    }
+    .hero p.lead {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      line-height: 1.45;
+      max-width: 34rem;
+      margin: 0 0 2rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .band {
+      background: var(--ink);
+      color: #f4f0ea;
+      padding: 1.15rem 0;
+      font-size: 0.95rem;
+    }
+    .band p { margin: 0; }
+    .section { padding: 4.25rem 0; }
+    .section h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.15;
+      margin: 0 0 1.25rem;
+    }
+    .section p { max-width: 42rem; }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem 3.5rem;
+      align-items: start;
+    }
+    .rule {
+      height: 1px;
+      background: var(--line);
+      border: 0;
+      margin: 0;
+    }
+    .alert-card {
+      display: block;
+      max-width: 36rem;
+      margin-top: 2rem;
+      padding: 1.45rem 1.5rem 1.35rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 0 0 0 transparent;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .alert-card:hover,
+    .alert-card:focus-visible {
+      border-color: var(--red);
+      color: inherit;
+      box-shadow: 0 8px 24px rgba(20, 20, 20, 0.06);
+    }
+    .alert-card:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+    .alert-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .alert-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: none;
+    }
+    .origin {
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      line-height: 1.55;
+      max-width: 40rem;
+    }
+    address {
+      font-style: normal;
+      max-width: 28rem;
+      margin: 0;
+    }
+    address p { margin: 0 0 0.35rem; }
+    address a { color: var(--red-dark); }
+    footer {
+      padding: 2rem 0 2.4rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+
+    .press {
+      padding: 3.4rem 0 3.6rem;
+    }
+    .press .kicker {
+      display: block;
+      text-align: center;
+      width: 100%;
+      max-width: none;
+      margin: 0 auto 1.85rem;
+    }
+    .press-list {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 62rem;
+      justify-items: center;
+      align-items: center;
+      column-gap: 1.25rem;
+      row-gap: 1.85rem;
+    }
+    .press-list a {
+      color: #8d887f;
+      text-decoration: none;
+      line-height: 1;
+      transition: color 0.15s ease;
+    }
+    .press-list a:hover,
+    .press-list a:focus-visible {
+      color: var(--ink);
+    }
+    .press-list a:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 6px;
+      border-radius: 2px;
+    }
+    .wm-rs {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .wm-nyt {
+      font-family: "Times New Roman", Times, var(--serif);
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: -0.025em;
+    }
+    .wm-wsj {
+      font-family: "Times New Roman", Times, var(--serif);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .wm-huff {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: 1.28rem;
+      letter-spacing: -0.05em;
+    }
+    .wm-thr {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .wm-bb {
+      font-family: var(--sans);
+      font-weight: 800;
+      font-style: italic;
+      font-size: 1.42rem;
+      letter-spacing: -0.04em;
+      text-transform: lowercase;
+    }
+    .wm-salon {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+    .wm-oprah {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+    .wm-oprah b {
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      margin-right: 0.12em;
+    }
+    @media (max-width: 1100px) {
+      .press-list { column-gap: 1.75rem; row-gap: 1.65rem; }
+    }
+    @media (max-width: 800px) {
+      .split { grid-template-columns: 1fr; }
+      nav { gap: 1rem; }
+      nav a { font-size: 0.7rem; letter-spacing: 0.06em; }
+      h1 { max-width: none; }
+      .hero { padding: 3.2rem 0 3rem; }
+      .press-list {
+        grid-template-columns: repeat(2, auto);
+        column-gap: 2rem;
+        row-gap: 1.45rem;
+      }
+      .wm-rs { font-size: 1.35rem; }
+      .wm-bb { font-size: 1.25rem; }
+    }
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 0.55rem 1rem;
+      }
+      nav {
+        flex: 1 0 100%;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      nav a {
+        font-size: 0.65rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        flex: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="The Voice Project home">
+        <img class="logo-mark" src="voice-project-logo.svg" alt="" width="408" height="321">
+        <span class="logo-word">The<br>Voice <span>Project</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#mission">Mission</a>
+        <a href="#what-we-do">What we do</a>
+        <a href="#press">Press</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">Amplify Human Rights</p>
+        <h1>Poems, pictures, plays &amp; songs — these are not crimes.</h1>
+        <p class="lead">Take action to help imprisoned artists around the world.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <div class="wrap">
+        <p>The Voice Project is a registered 501(c)(3) non-profit organization, and all contributions are tax-deductible.</p>
+      </div>
+    </div>
+
+    <section class="section" id="mission">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Our mission</p>
+          <h2>Defending Freedom of Expression Around the Globe</h2>
+        </div>
+        <div>
+          <p>In the fight against oppression and injustice, the first step is having the freedom to speak out, to raise one’s voice. Often it’s artists and activists who sound the alarm and call others to join in action. These early responders to injustice and oppression need to be able to do so free from persecution and prosecution. Movements and issues ranging from the environment to equality and fighting global poverty are dependent on the individual’s ability to advance these causes via this foundational human right; freedom of expression. Our goal is to be on the front lines defending those who use their voice to speak out.</p>
+          <p>In this era of greatly increasing globalization, and what seems to be a concomitant marginalization of human rights, we’ve seen increased pressure brought to bear to limit freedom of expression and prosecute those who speak out, so we feel this work is more relevant and more important than ever.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="section" id="what-we-do">
+      <div class="wrap">
+        <p class="kicker">What we do</p>
+        <h2>Use your voice. Defend creative activism.</h2>
+        <p>The Voice Project works to help imprisoned artists and to defend freedom of expression. We run advocacy campaigns, maintain an Imprisoned Artist Database, and ask people to speak out and alert us when an activist-artist has been arrested or imprisoned.</p>
+        <a class="alert-card" href="mailto:info@voiceproject.org?subject=Artist%20alert">
+          <h3>Alert us</h3>
+          <p>Alert us right away to an activist-artist who has been arrested or imprisoned.</p>
+        </a>
+        <p class="origin" style="margin-top: 2.75rem;">We began with songs, words and music. A peace movement is an incredible thing, people coming together, mobilizing like an army, and in this case armed not with guns but with songs and something more powerful than any bullet; compassion.</p>
+      </div>
+    </section>
+
+
+    <hr class="rule">
+
+    <section class="section press" id="press">
+      <div class="wrap">
+        <p class="kicker">In the press</p>
+        <ul class="press-list">
+          <li>
+            <a class="wm-rs" href="https://www.rollingstone.com/culture/culture-news/peter-gabriel-johnny-depp-lead-voice-projects-imprisoned-for-art-campaign-125953/" target="_blank" rel="noopener noreferrer" aria-label="Rolling Stone: Peter Gabriel, Johnny Depp Lead Voice Project’s Imprisoned for Art Campaign">Rolling Stone</a>
+          </li>
+          <li>
+            <a class="wm-nyt" href="https://artsbeat.blogs.nytimes.com/2013/10/11/concern-grows-for-jailed-pussy-riot-member/" target="_blank" rel="noopener noreferrer" aria-label="The New York Times: Concern Grows for Jailed Pussy Riot Member">The New York Times</a>
+          </li>
+          <li>
+            <a class="wm-wsj" href="https://www.wsj.com/articles/SB10001424052702304680904579368892816595538" target="_blank" rel="noopener noreferrer" aria-label="The Wall Street Journal: Two Pussy Riot Members Make a Splash in New York">The Wall Street Journal</a>
+          </li>
+          <li>
+            <a class="wm-huff" href="https://www.huffpost.com/entry/peter-gabriel-plays-tom-w_n_621219" target="_blank" rel="noopener noreferrer" aria-label="HuffPost: Peter Gabriel Plays Tom Waits to Promote Peace in Central Africa">HuffPost</a>
+          </li>
+          <li>
+            <a class="wm-thr" href="https://www.hollywoodreporter.com/news/general-news/johnny-depp-supports-ukrainian-director-oleg-sentsov-imprisoned-art-campaign-948212/" target="_blank" rel="noopener noreferrer" aria-label="The Hollywood Reporter: Johnny Depp Supports Ukrainian Director Oleg Sentsov in Imprisoned for Art Campaign">The Hollywood Reporter</a>
+          </li>
+          <li>
+            <a class="wm-bb" href="https://www.billboard.com/music/music-news/johnny-depp-tom-morello-peter-gabriel-support-ukrainian-director-oleg-sentsov-7581150/" target="_blank" rel="noopener noreferrer" aria-label="Billboard: Johnny Depp, Tom Morello, Peter Gabriel Support Imprisoned for Art Campaign">billboard</a>
+          </li>
+          <li>
+            <a class="wm-salon" href="https://www.salon.com/2017/01/08/pussy-riot-members-journalist-masha-gessen-on-the-putin-trump-bromance-shortest-honeymoon-in-history/" target="_blank" rel="noopener noreferrer" aria-label="Salon: Pussy Riot members, journalist Masha Gessen on the Putin-Trump bromance">Salon</a>
+          </li>
+          <li>
+            <a class="wm-oprah" href="https://www.oprah.com/spirit/making-your-ideas-a-reality-whats-holding-you-back/2" target="_blank" rel="noopener noreferrer" aria-label="O, The Oprah Magazine: What’s Holding You Back? 9 Ways to Spark a Breakthrough"><b>O</b> The Oprah Magazine</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <p class="kicker">Contact</p>
+        <h2>Get in touch</h2>
+        <address>
+          <p>The Voice Project<br>
+          614 S 8th Street, #257<br>
+          Philadelphia, PA 19147</p>
+          <p><a href="mailto:info@voiceproject.org">info@voiceproject.org</a></p>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 The Voice Project. A registered 501(c)(3) non-profit organization.</p>
+      <p>voiceproject.org</p>
+    </div>
+  </footer>
+</body>
+</html>
